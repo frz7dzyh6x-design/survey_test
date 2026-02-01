@@ -1,0 +1,146 @@
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d); /* רקע יוקרתי */
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    overflow: hidden;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* כלי הקיבול של השאלון */
+#quiz-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 50px 80px;
+    border-radius: 40px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+    text-align: center;
+    z-index: 10;
+    position: relative;
+    border: 2px solid white;
+}
+
+.header-accent {
+    width: 100px;
+    height: 6px;
+    background: #ff4b2b;
+    margin: 0 auto 20px;
+    border-radius: 10px;
+}
+
+.main-question {
+    font-size: 3.5rem;
+    color: #222;
+    margin: 25px 0;
+}
+
+.sub-text {
+    color: #666;
+    font-size: 1.2rem;
+}
+
+/* עיצוב כפתורים */
+button {
+    padding: 20px 50px;
+    font-size: 1.6rem;
+    font-weight: 800;
+    border: none;
+    border-radius: 60px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+#yes-btn {
+    background: linear-gradient(45deg, #4facfe, #00f2fe);
+    color: white;
+}
+
+#yes-btn:hover {
+    transform: scale(1.15);
+    box-shadow: 0 15px 30px rgba(79, 172, 254, 0.5);
+}
+
+#no-btn {
+    background: #ff416c;
+    color: white;
+    position: absolute; /* מאפשר תנועה חופשית */
+}
+
+/* מסך התוצאה */
+.hidden { display: none !important; }
+
+#result {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.huge-text {
+    font-size: 8rem; /* גודל ענק */
+    font-weight: 900;
+    background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 30px;
+    animation: pulse 0.5s infinite alternate;
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+.meme-container img {
+    width: 90vw; /* תופס את רוב העמוד */
+    max-height: 65vh;
+    object-fit: contain;
+    border: 15px solid #f0f0f0;
+    border-radius: 30px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+/* דגל גאווה מתנופף */
+.rainbow-flag {
+    font-size: 10rem;
+    margin-bottom: 20px;
+    animation: wave 1.5s infinite ease-in-out;
+}
+
+@keyframes wave {
+    0%, 100% { transform: rotate(-15deg) scale(1); }
+    50% { transform: rotate(15deg) scale(1.2); }
+}
+
+/* זיקוקים */
+.firework {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(40); opacity: 0; }
+}
